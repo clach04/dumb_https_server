@@ -29,3 +29,10 @@ Windows, assuming ran `mkcert localhost`
 # Caution
 
 Don't put your pem files in the root of the sumb web server! ;-)
+
+# See also
+
+WSGI servers with the same CERT_FILE / KEY_FILE opt-in TLS behavior:
+[anywsgi-py](https://github.com/clach04/anywsgi-py) (HTTPS section of its
+README covers wsgiref and cheroot recipes, tested with certs generated with
+[mkcert](https://github.com/filosottile/mkcert)).
