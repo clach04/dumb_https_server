@@ -1,6 +1,6 @@
 Easy cert generation using https://mailvibi.github.io/selfsignedcert/
-or mkcert
-or in a pinch
+or mkcert - https://github.com/filosottile/mkcert
+or in a pinch openssl
 
     # default, really not secure in 2026 :-(
     openssl req -new -x509 -keyout server.pem -out server.pem -days 365 -nodes
@@ -19,3 +19,13 @@ Assuming openssl used above (single, combined server.pem file):
 Separate pem files
 
     env SERVER_ADDRESS=0.0.0.0 CERT_FILE=mycert_certificate.pem KEY_FILE=mycert_privatekey.pem python3 dumb_https_server.py
+
+Windows, assuming ran `mkcert localhost`
+
+    set CERT_FILE=localhost.pem
+    set KEY_FILE=localhost-key.pem
+    py -3 dumb_https_server.py
+
+# Caution
+
+Don't put your pem files in the root of the sumb web server! ;-)
